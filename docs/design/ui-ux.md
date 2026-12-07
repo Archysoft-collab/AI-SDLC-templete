@@ -1,48 +1,29 @@
-# UI/UX — <Project Name>
+# UI and UX
 
-**Date:** YYYY-MM-DD\
-**Status:** Draft\
-**Version:** 0.1
+Created: 2026-12-06 · Updated: 2026-12-06 · Status: Draft · Version: 0.1
+Related: PDR-008
 
-**Scope:** Project\
-**Owner:** <Product Owner>\
-**Related decisions:** PDR-008 — Design, Architecture and Technology Stack
+Fonts, colors, surfaces and tone live only in the `brand` skill (`.claude/skills/brand/SKILL.md`). This file covers structure and behavior.
 
-> SDLC stage: **Design**. Approved at gate **G2** together with the chosen mockup. The AI system reads the brand rules before building any UI.
+## Layout and navigation
 
-## 1. Page Map
+<Top-level sections, navigation, what is on every page.>
 
-| Page | Purpose | Main actions | Specs |
-|---|---|---|---|
-| <Dashboard> | <…> | <…> | PS-NNN |
+## Components
 
-## 2. Navigation
+<Shared components and when to use each: tables, forms, dialogs, empty states, errors.>
 
-<Main menu items, what is visible to which role, mobile behaviour.>
+## Accessibility
 
-## 3. Key Flows
+- WCAG 2.2 AA: contrast, keyboard access, visible focus, labels on every input.
+- <project-specific rules>
 
-1. <Flow name>: <page → action → page>
+## Responsive behavior
 
-## 4. Chosen Mockup
-
-- Option chosen: <mockups/option-b/> on YYYY-MM-DD by <PO>
-- Why: <…>
-
-## 5. Brand Rules
-
-| Item | Rule |
-|---|---|
-| Colours | Primary <#hex>, secondary <#hex>, background <#hex>, error <#hex> |
-| Fonts | <Headings font>, <body font>, sizes |
-| Spacing and layout | <grid, density> |
-| Components | <component library, e.g. shadcn/ui; custom components> |
-| Tone of copy | <formal / friendly; language> |
-| Accessibility | <contrast, keyboard navigation, minimum sizes> |
-| Avoid | <e.g. default purple/neon "AI" palettes, gradients, stock illustrations> |
+<Supported widths and devices, or "desktop only" if the intent says so.>
 
 ## Change History
 
-| Date | Version | Change and reason | Author | Status |
-|---|---|---|---|---|
-| YYYY-MM-DD | 0.1 | First draft | <name> | Draft |
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-12-06 | 0.1 | Created from the template | <name> |

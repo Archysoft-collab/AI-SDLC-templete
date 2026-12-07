@@ -1,0 +1,77 @@
+# PDR-006 - Security and Secrets
+
+Created: 2026-12-06 · Updated: 2026-12-06 · Status: Proposed · Version: 0.1
+Related: PDR-003, PDR-004, PDR-007
+
+## Context and Problem
+
+AI agents read and run a lot inside the repository. A secret in a file, a log or a chat can leak through an agent, a commit or a CI run. Rules that live only on paper are advice; an agent or a tired person will break them. We need access limits, secret handling and enforcement that work for people and agents alike.
+
+## Decision
+
+### 1. Access
+
+- The PO holds admin access to GitHub, hosting and databases, and grants access per task.
+- People get the least access their role needs. AI agents work only with code and synthetic data; they never get production data or production credentials.
+- The server identifies the user from the session and checks access to every resource, including lists and related records. Tests prove both allowed and refused access (PDR-005).
+
+### 2. Secrets
+
+- Real values live in the git-ignored `.env` locally and in each hosted environment's own secret settings. `.env.example` lists every variable with a safe example value.
+- Nothing secret goes into Git, issues, PRs, chats, prompts or logs. A secret pasted into a chat is treated as leaked.
+- Each environment has its own credentials (PDR-004). Preview and PR builds can never reach production secrets or the production database.
+- Keep a short inventory of secrets: purpose, environment, who owns it, where it is stored, last rotation. Never the value.
+- **Rotation:** issue the new secret, update its consumers, check they work, revoke the old one.
+- **Suspected leak:** revoke at once, issue a replacement, check logs for misuse, write down what happened and what changes.
+
+### 3. Agent permissions, enforced
+
+| Rule | How it is enforced |
+|---|---|
+| Agents never read `.env` or key files | `deny` in `.claude/settings.json` |
+| Agents never edit `.env`, even through a shell | `.claude/hooks/protect-env.mjs` (blocks with exit code 2) |
+| Pushing, merging, installing and deploying need a person | `ask` in `.claude/settings.json` |
+| No force-push, no skipping hooks | `deny` in `.claude/settings.json` |
+| No secret reaches a commit | gitleaks in pre-commit (`lefthook.yml`) |
+| No secret reaches the remote, even with `--no-verify` | gitleaks first in CI (PDR-007) |
+
+Each agent the team uses gets the same rules in its own configuration (PDR-003). The exercise "make it fail" proves the chain: put a fake 32-character key in a file and try to commit it (pre-commit blocks), then commit with `--no-verify` and push a throwaway branch (CI fails at the secret scan), then delete the branch.
+
+### 4. CI and deployment
+
+- Workflows get `permissions: contents: read` unless a step needs more, and only that step gets it.
+- Code from pull requests runs only in `pull_request`, never in `pull_request_target` or another privileged workflow.
+- Third-party actions are pinned to a version, and reviewed when updated.
+- Checks run without deployment secrets. Deployment is a separate step that receives only the commit that passed CI. Production deployment needs PO approval through a protected environment.
+
+### 5. Logs and audit
+
+- Logs are built from an explicit list of allowed fields. Never log passwords, tokens, session cookies, keys, personal data or full financial records.
+- Significant actions on data are written to an audit log: who, when, what, which record.
+- Test reports and screenshots are checked for secrets and personal data before they are shared.
+
+### 6. Dependencies
+
+New or upgraded dependencies are checked for known vulnerabilities (`pnpm audit` or the stack's equivalent). A known high or critical vulnerability in an affected package blocks the merge unless the PO accepts the risk in writing in the PR.
+
+### 7. High-risk changes
+
+Authentication, authorization, personal data, money, bulk changes and deletes, and migrations are always Extended level (PDR-002): security review and PO sign-off before merge.
+
+## Rationale
+
+- Enforcement in three places (agent permissions, pre-commit, CI) means skipping one still leaves two.
+- Least privilege for people, agents and workflows limits the damage of any one mistake.
+- Separate credentials per environment keep tests and previews away from real data.
+
+## Consequences and Constraints
+
+- Agents cannot help set up `.env`; a person writes it from `.env.example`.
+- Regex-based hooks can be bypassed; they are a safety net, not the only control, which is why CI and review stay.
+- Every new agent or tool needs its own permissions configured and tested once.
+
+## Change History
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0015 and PDR-0007 (security), with the course's enforced permissions, hooks and secret scanning | Template team |
