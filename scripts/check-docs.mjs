@@ -44,6 +44,15 @@ if (!existsSync(agents)) errors.push('AGENTS.md is missing');
 else if (lines(read(agents)) > LIMITS.agentsLines)
   errors.push(`AGENTS.md: ${lines(read(agents))} lines, limit ${LIMITS.agentsLines}`);
 
+// Other files a new project must fill in: placeholders only
+for (const file of ['AGENTS.md', 'README.md', '.claude/skills/brand/SKILL.md']) {
+  const path = join(root, file);
+  if (existsSync(path) && PLACEHOLDER.test(read(path))) warnings.push(`${file}: still has <PLACEHOLDERS>`);
+}
+
+// Design documents: header and Change History
+for (const path of mdFiles(join(root, 'docs/design'))) checkDocument(path);
+
 // PDRs: name, size, header, register
 const decisions = join(root, 'docs/decisions');
 const register = existsSync(join(decisions, 'README.md')) ? read(join(decisions, 'README.md')) : '';

@@ -1,6 +1,6 @@
 # PDR-007 - CI-CD Pipeline
 
-Created: 2026-12-06 · Updated: 2026-12-06 · Status: Proposed · Version: 0.1
+Created: 2026-12-06 · Updated: 2026-12-07 · Status: Proposed · Version: 0.2
 Related: PDR-004, PDR-005, PDR-006
 
 ## Context and Problem
@@ -15,12 +15,13 @@ One GitHub Actions workflow, `.github/workflows/ci.yml`, with one required job, 
 
 | Trigger | Runs |
 |---|---|
-| `push` to any branch | gitleaks over the history → docs check → `check:quick` |
-| `pull_request` to `dev`, `staging` or `main` | the same, then `check` with end-to-end tests |
+| `push` to any branch | gitleaks over the history → docs check → `check:quick` → build → dependency audit |
+| `pull_request` to `dev`, `staging` or `main` | the same, with `check` (including end-to-end tests) in place of `check:quick` |
 
 - gitleaks runs first, so a leaked secret fails the run within a minute.
 - The job needs no secrets. Tests use their own fresh database (PDR-005).
-- If the job fails, the Playwright report is uploaded for diagnosis.
+- If the job fails, the end-to-end test report is uploaded for diagnosis.
+- The commands and tools behind these steps follow the project's stack (PDR-008, section Commands).
 - Older runs on the same branch are cancelled when a new commit arrives.
 - Security rules for workflows are in PDR-006, section CI and deployment.
 
@@ -76,3 +77,4 @@ One GitHub Actions workflow, `.github/workflows/ci.yml`, with one required job, 
 | Date | Version | Change | By |
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0014, with the course's CI order, review layers by risk, deploy gate and control limits | Template team |
+| 2026-12-07 | 0.2 | Added build and dependency audit steps; commands follow PDR-008 | fanni |

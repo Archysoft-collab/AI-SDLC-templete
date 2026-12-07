@@ -1,6 +1,6 @@
 # PDR-005 - Engineering Standards and Quality
 
-Created: 2026-12-06 · Updated: 2026-12-06 · Status: Proposed · Version: 0.1
+Created: 2026-12-06 · Updated: 2026-12-07 · Status: Proposed · Version: 0.2
 Related: PDR-001, PDR-007, PDR-008
 
 ## Context and Problem
@@ -33,9 +33,9 @@ Use the narrowest level that can catch the bug.
 
 | Level | Checks | Location |
 |---|---|---|
-| Unit | One rule or calculation, no database or network | Beside the code: `*.test.ts` |
-| Integration | API with validation, authorization and a real test database | `apps/api/test/` |
-| End-to-end | Critical scenarios through the browser | `e2e/` |
+| Unit | One rule or calculation, no database or network | Beside the code (PDR-008, Code layout) |
+| Integration | API with validation, authorization and a real test database | PDR-008, Code layout |
+| End-to-end | Critical scenarios through the browser | PDR-008, Code layout |
 | Model-graded (optional) | Things code cannot judge, such as whether a PR satisfies the spec; always with a rubric and a threshold | CI, PDR-007 |
 
 Tests use their own database, created fresh per run; running tests never changes anyone's data.
@@ -55,7 +55,7 @@ Tests use their own database, created fresh per run; running tests never changes
 | Any code | `check` passes locally and in CI |
 | Critical business logic (money, quantities, dates) | Tests for the rule, its boundaries and its error cases |
 | Access to data | Tests with two users: allowed on own data, refused on others', including lists and related records |
-| API | The contract (OpenAPI) matches the code; tests cover changed responses, including errors |
+| API | The API contract (format in PDR-008) matches the code; tests cover changed responses, including errors |
 | UI | ui-check is clean for changed pages; screenshots in the change folder when the intent asks |
 | Docs | `check-docs` passes; links, commands and examples in changed docs work |
 
@@ -89,3 +89,4 @@ The reviewer checks every change against this list. Projects add their own lines
 | Date | Version | Change | By |
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0007, PDR-0012 and PDR-0013, with the course's check command, thresholds, failing-first tests and standards in plain words | Template team |
+| 2026-12-07 | 0.2 | Moved stack-specific test locations and contract format to PDR-008 | fanni |

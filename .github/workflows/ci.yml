@@ -23,28 +23,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0 # gitleaks scans the history
 
       - name: Secret scan (gitleaks)
         run: |
+          # Install outside the workspace and put it on PATH: `check` runs gitleaks too (PDR-005).
+          mkdir -p "$RUNNER_TEMP/bin"
           curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
-            | tar -xz gitleaks
-          ./gitleaks git --redact --no-banner --exit-code 1
+            | tar -xz -C "$RUNNER_TEMP/bin" gitleaks
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/gitleaks" git --redact --no-banner --exit-code 1
 
       - name: Docs limits and formats (PDR-001)
         run: node scripts/check-docs.mjs
 
-      # Everything below starts working once the first change (mvp) adds package.json (PDR-008).
+      # Everything below is for the default stack: change it together with PDR-008, section Commands.
+      # It starts working once the first change (mvp) adds package.json.
       - name: Detect app
         id: app
         run: echo "present=$([ -f package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         if: steps.app.outputs.present == 'true'
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         if: steps.app.outputs.present == 'true'
         with:
           node-version-file: package.json
@@ -64,9 +68,17 @@ jobs:
             pnpm run check:quick
           fi
 
+      - name: Build
+        if: steps.app.outputs.present == 'true'
+        run: pnpm run build
+
+      - name: Dependency audit (PDR-006)
+        if: steps.app.outputs.present == 'true'
+        run: pnpm audit --audit-level high
+
       - name: Upload Playwright report
         if: failure() && steps.app.outputs.present == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: playwright-report
           path: playwright-report/

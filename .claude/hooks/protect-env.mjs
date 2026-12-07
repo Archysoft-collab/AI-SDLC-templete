@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// PreToolUse hook: blocks any agent edit, write or shell command that touches a .env file.
+// PreToolUse hook: blocks any agent read, search, edit, write or shell command that touches a .env file.
 // .env.example is allowed. Enforces PDR-006. Exit code 2 blocks the call and sends stderr to the agent.
 // Pure Node, no dependencies, so it works the same on Mac, Linux and Windows.
 
-const ENV_FILE = /^\.env(\..+)?$/;
-const ENV_IN_COMMAND = /(^|[\s'"`/\\=<>(])\.env(?!\.example\b)(\.[\w.-]+)?(?=$|[\s'"`;|&<>)])/;
+const ENV_FILE = /^\.env([.*?[{].*)?$/;
+const ENV_IN_COMMAND = /(^|[\s'"`/\\=<>(:{,])\.env(?!\.example\b)(\.[\w.*?-]+)?(?=$|[\s'"`;|&<>)*?[{}:,])/;
 
 function isEnvFile(filePath) {
   const name = String(filePath).split(/[\\/]/).pop();
@@ -26,7 +26,10 @@ process.stdin.on('end', () => {
 
   const target = args.file_path ?? args.notebook_path ?? args.path;
   if (target && isEnvFile(target)) {
-    block(`Editing ${target} is blocked: secrets live in .env and only a person edits it (PDR-006). Change .env.example instead, or ask the person.`);
+    block(`Access to ${target} is blocked: secrets live in .env and only a person reads or edits it (PDR-006). Use .env.example instead, or ask the person.`);
+  }
+  if (tool === 'Grep' && typeof args.glob === 'string' && ENV_IN_COMMAND.test(args.glob)) {
+    block('Searching .env files is blocked for agents (PDR-006).');
   }
   if (tool === 'Bash' && typeof args.command === 'string' && ENV_IN_COMMAND.test(args.command)) {
     block('This command touches a .env file, which is blocked for agents (PDR-006). Ask the person to run it, or use .env.example.');

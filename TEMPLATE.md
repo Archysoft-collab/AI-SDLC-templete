@@ -1,6 +1,6 @@
 # AI-native SDLC project template
 
-Version: 1.0-rc1 (2026-12-06). Becomes v1.0 when three projects have gone Plan → Design without changes to PDR-001 to PDR-007 (plan, step 7).
+Version: 1.0-rc2 (2026-12-07), also recorded in `docs/decisions/README.md`. Becomes v1.0 when three projects have gone Plan → Design without changes to PDR-001 to PDR-007 (plan, step 7).
 
 The process skeleton comes from the course (short AGENTS.md, an intent and a plan per change in `docs/changes/`, a living spec with area files, REVIEW, IMPROVE, hooks, subagents). The non-functional base shared by all projects comes from the earlier project's 15 PDRs, compressed into 8.
 
@@ -13,8 +13,19 @@ Delete this file in a new project once the checklist below is done.
 3. Confirm or change the stack in PDR-008, section Stack (fill in the "This project" column).
 4. Install once per machine: Node.js LTS, pnpm, gitleaks. Then turn off auto-memory in your agent, or treat it as a hint only.
 5. Open Claude Code (or another agent) in the folder and trust it, so project settings, hooks and MCP load.
-6. Start the first change, `mvp`, with `docs/templates/stage-prompts.md`. Its Build creates `package.json` with `check`, `check:quick` and `format`, adds lefthook (`pnpm lefthook install`), and fills in How to run in `docs/STATUS.md`.
+6. Start the first change, `mvp`, with `docs/templates/stage-prompts.md`. Its Build creates `package.json` with `check`, `check:quick`, `format` and `build`, adds lefthook (`pnpm lefthook install`), and fills in How to run in `docs/STATUS.md`.
 7. Do the "make it fail" exercise in PDR-006 once, to prove the secret checks work.
+
+## Adopt in an existing codebase
+
+1. Copy `AGENTS.md`, `CLAUDE.md`, `docs/`, `.claude/`, `.mcp.json`, `lefthook.yml` and `scripts/check-docs.mjs` in a change of its own. Merge with files that already exist; never overwrite them.
+2. Record the current stack, commands and layout in PDR-008, and change the CI steps to match.
+3. Describe the product as it is today in `docs/spec.md`. Add area files as changes touch each area, not all at once.
+4. Do the "make it fail" exercise in PDR-006.
+
+## Changing this template
+
+Work on a branch from `dev` and open a pull request that says what changed and why. Raise the version of each PDR whose content changes. Do not commit change folders or status entries about the template itself: new projects would copy them.
 
 ## Assumptions for the team to confirm
 
@@ -50,11 +61,11 @@ Other choices made while building the template, also to confirm:
 |---|---|---|
 | T1 | Cold start: in a new chat, "Read the project and tell me what to do next" names the change, stage and next step | Built for (`STATUS.md` → Now, read order in `AGENTS.md`). Run it on Estimation App |
 | T2 | Same answer in Claude and Codex | Shared rules in `AGENTS.md`/`docs/`; Codex adapter (`.codex/`, hooks) not written yet. Run it |
-| T3 | .NET rewrite changes only PDR-008, PDR-005 and code | Stack, commands and layout live in PDR-008; test file names in PDR-005 §3 |
+| T3 | .NET rewrite changes only PDR-008, PDR-005 and code | Stack, commands and layout live in PDR-008; test file names and folders too. CI steps need the same change |
 | T4 | No duplicated rules | Checked by hand while writing: each rule has one home, others link. Re-run with an agent |
 | T5 | Token budget | Enforced by `scripts/check-docs.mjs`: AGENTS.md 30/60 lines; PDRs 4.3–8.5 KB (limit 10); intent ≤ 60 lines; area ≤ 15 KB; spec.md ≤ 800 lines |
 | T6 | Generate PDR-002 and an intent from PDR-001 alone | Not run. Do the experiment (plan, step 2) on branch `experiment/pdr-001` |
-| T7 | Rules enforced | `.env` hook tested with 9 inputs (6 blocked, 3 allowed); stop hook tested (skips without app, blocks once on failure, lets go the second time, skips a clean tree). gitleaks in pre-commit and CI not run here: do "make it fail" |
+| T7 | Rules enforced | `.env` hook tested in rc1; its rc2 rules passed all 15 cases of `scripts/test-protect-env.mjs` on 2026-12-07; stop hook tested (skips without app, blocks once on failure, lets go the second time, skips a clean tree). gitleaks in pre-commit and CI not run here: do "make it fail" |
 
 ## Deferred to v1.1
 

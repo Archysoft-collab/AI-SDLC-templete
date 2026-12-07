@@ -55,6 +55,8 @@ Read docs/changes/<folder>/intent.md and docs/spec.md and write docs/changes/<fo
 
 Question the plan: What could this break? Which step is riskiest? What did you decide against? Revise until another engineer could build from `plan.md` alone.
 
+Then the Product Owner authorizes building this plan (PDR-002, Definition of Ready). Do not start the build without it.
+
 Commit: `Build: plan`
 
 ### The build (fresh session)

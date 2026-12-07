@@ -1,13 +1,13 @@
 # PDR-008 - Design, Architecture and Tech Stack
 
-Created: 2026-12-06 · Updated: 2026-12-06 · Status: Proposed · Version: 0.1
+Created: 2026-12-06 · Updated: 2026-12-07 · Status: Proposed · Version: 0.2
 Related: PDR-001, PDR-005, PDR-007
 
 ## Context and Problem
 
 Every project needs a stack, a code layout and a place for design work. Clients want a recommendation, not a questionnaire. The company default should let a project start in minutes, while staying easy to replace: rewriting a product on another stack should change this PDR and the code, and nothing in the specs.
 
-This is the only PDR that is expected to change per project. Fill in or confirm it at the Plan stage of the first change (`mvp`).
+This is the only PDR that is expected to change per project. Fill in or confirm it at the Plan stage of the first change (`mvp`). A project with an existing codebase keeps its stack: record it here, with its own commands, layout and CI steps, instead of the defaults.
 
 ## Decision
 
@@ -47,6 +47,8 @@ Run from the repository root; they work on Mac, Linux and Windows.
 | `pnpm run check` | Prettier check, ESLint (typescript-eslint, React Hooks, jsx-a11y, `complexity: 15`), `tsc --noEmit`, gitleaks, `node scripts/check-docs.mjs`, Vitest with coverage ≥ 80 %, Playwright Test |
 | `pnpm run check:quick` | The same without Playwright |
 | `pnpm run format` | Prettier write |
+| `pnpm run build` | Build web and API |
+| `pnpm audit --audit-level high` | Known-vulnerability check of dependencies |
 | `pnpm run test:e2e` | Playwright Test only; starts the app itself |
 | `pnpm run seed` | Reset the local database to sample data |
 
@@ -56,7 +58,7 @@ The thresholds behind these commands are in PDR-005.
 
 | Path | Contents |
 |---|---|
-| `apps/web/` | Next.js app; unit tests beside the code |
+| `apps/web/` | Next.js app; unit tests beside the code, named `*.test.ts` |
 | `apps/api/` | NestJS app, OpenAPI contract, integration tests in `apps/api/test/` |
 | `apps/api/prisma/` | Schema and migrations |
 | `e2e/` | Playwright Test end-to-end tests |
@@ -111,3 +113,4 @@ Answer each question that the change touches, in `docs/design/` or in the plan, 
 | Date | Version | Change | By |
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0005 (stack and open design questions, without Zod) and PDR-0010 (code layout), with the course's one-screen stack and commands and mockup rule | Template team |
+| 2026-12-07 | 0.2 | Added build and audit commands, unit test naming and the rule for existing codebases | fanni |

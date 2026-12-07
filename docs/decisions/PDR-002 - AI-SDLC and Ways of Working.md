@@ -24,7 +24,7 @@ AI agents write code faster than people can plan, review and test it. If only co
 |---|---|---|---|
 | **Plan** | `docs/changes/<folder>/intent.md`; a PDR when a lasting decision is needed | `Plan: intent agreed` | PO |
 | **Design** | Spec diff (`docs/spec.md`, area files); `docs/design/` updates; for UI, three mockups and the choice recorded in the spec | `Design: spec`, `Design: chosen mockup` | PO, plus the builder for feasibility |
-| **Build** | `plan.md`, then code and tests | `Build: plan`, `Build: <feature>` | Builder approves the plan; the build commit follows `check` |
+| **Build** | `plan.md`, then code and tests | `Build: plan`, `Build: <feature>` | Builder checks the plan; the PO authorizes the build; the build commit follows `check` |
 | **Test** | `check` green, ui-check report, success criteria walked through by a person | `Test: <what>` | Tester |
 | **Deploy** | `review.md` from the reviewer, fixes, harness improvement, merge, release | `Deploy: review fixes`, `Deploy: harness improved` | PO merges; PO approves production |
 | **Maintain** | Ideas for later in `docs/STATUS.md`; a broken control limit becomes a new intent with `Parent` and `Trigger` | `Maintain: <what>` | PO decides if and when |
@@ -37,7 +37,7 @@ A person may wear several hats; every hat has a named person on each project.
 
 | Role | Responsible for |
 |---|---|
-| **Product Owner (PO)** | Goals, priorities, intents; approves specs, scope changes, merges, acceptance and every production release |
+| **Product Owner (PO)** | Goals, priorities, intents; approves specs, authorizes building, approves scope changes, merges, acceptance and every production release |
 | **Builder** | Plans and builds with the agent; owns the code and the plan |
 | **Tester** | Success criteria, ui-check, manual checks; reports what was and was not checked |
 | **Maintainer** | Production health, control limits, incidents; turns signals into new intents |
@@ -57,9 +57,9 @@ Set in the intent's `Level:` field. The level also sets the depth of review (PDR
 
 1. The intent is Agreed and its success criteria are measurable.
 2. The spec diff is approved; every AC is testable; no high-risk open question is left.
-3. The plan is approved, with Proof linking tests to AC IDs.
+3. The Builder has checked the plan, with Proof linking tests to AC IDs.
 4. Dependencies and risks are named; Extended work has a rollback plan.
-5. The PO has explicitly approved the build scope.
+5. The PO has explicitly authorized building that plan and scope. Approving a spec is not this authorization; no answer is not approval.
 
 ### 6. Definition of Done
 
@@ -69,6 +69,10 @@ Set in the intent's `Level:` field. The level also sets the depth of review (PDR
 4. Spec, design, STATUS and Change Histories are current.
 5. `docs/IMPROVE.md` has run.
 6. The PO has accepted the result and merged it. Done does not authorize a production release.
+
+**Verification** ends as one of: **Passed** (every required check ran and passed), **Failed** (a check or criterion fails) or **Incomplete** (a required check did not run or its result cannot be confirmed). Only Passed goes to acceptance.
+
+**Acceptance** by the PO is one of: **Accepted**; **Accepted with conditions** (non-critical limits, written down with their follow-up changes; it never bypasses verification); or **Changes requested**. No answer is not acceptance.
 
 ### 7. Planning and changes
 
@@ -81,8 +85,8 @@ Set in the intent's `Level:` field. The level also sets the depth of review (PDR
 
 ### 8. Teams
 
-- **Prepare main:** before parallel work starts, the lead moves shared code to shared places and makes tests run side by side, in commits prefixed `Prepare:`.
-- Each developer works in their own worktree and branch with their own agent. The person who merges brings branches up to date with `main` one at a time and re-runs `check`.
+- **Prepare dev:** before parallel work starts, the lead moves shared code to shared places and makes tests run side by side, in commits prefixed `Prepare:`.
+- Each developer works in their own worktree and branch with their own agent. The person who merges brings branches up to date with `dev` one at a time and re-runs `check`.
 - An optional second review by a different agent writes `independent-review.md` in the change folder.
 
 ### 9. Level of autonomy
@@ -107,4 +111,4 @@ Today we work at **level 2**: the agent works within a stage; a person approves 
 | Date | Version | Change | By |
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0002, PDR-0003, PDR-0004 and PDR-0008 (iterations), and the course's stages, gates and team workflow | Template team |
-| 2026-12-07 | 0.2 | Branch names may use a prefix with `/`; the change folder replaces `/` with `-` | fanni |
+| 2026-12-07 | 0.2 | Branch names may use a prefix with `/`; the change folder replaces `/` with `-`. The PO authorizes building; added verification and acceptance outcomes; team integration branch is `dev` | fanni |
