@@ -14,7 +14,7 @@ This project follows the company's AI-native SDLC: Plan → Design → Build →
 |---|---|
 | `AGENTS.md` | Entry point for every coding agent |
 | `docs/spec.md`, `docs/specs/` | The product as it stands |
-| `docs/changes/<branch>/` | One change: intent, plan, review, screenshots |
+| `docs/changes/<folder>/` | One change: intent, plan, review, screenshots |
 | `docs/decisions/` | Project Decision Records |
 | `docs/design/` | System design, data model, UI/UX, mockups |
 | `docs/REVIEW.md`, `docs/IMPROVE.md` | Review policy and harness improvement |

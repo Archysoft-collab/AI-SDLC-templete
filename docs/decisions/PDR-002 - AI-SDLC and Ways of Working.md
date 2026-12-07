@@ -1,6 +1,6 @@
 # PDR-002 - AI-SDLC and Ways of Working
 
-Created: 2026-12-06 · Updated: 2026-12-06 · Status: Proposed · Version: 0.1
+Created: 2026-12-06 · Updated: 2026-12-07 · Status: Proposed · Version: 0.2
 Related: PDR-001, PDR-003, PDR-004
 
 ## Context and Problem
@@ -22,7 +22,7 @@ AI agents write code faster than people can plan, review and test it. If only co
 
 | Stage | Artifact | Gate commit | Who approves |
 |---|---|---|---|
-| **Plan** | `docs/changes/<branch>/intent.md`; a PDR when a lasting decision is needed | `Plan: intent agreed` | PO |
+| **Plan** | `docs/changes/<folder>/intent.md`; a PDR when a lasting decision is needed | `Plan: intent agreed` | PO |
 | **Design** | Spec diff (`docs/spec.md`, area files); `docs/design/` updates; for UI, three mockups and the choice recorded in the spec | `Design: spec`, `Design: chosen mockup` | PO, plus the builder for feasibility |
 | **Build** | `plan.md`, then code and tests | `Build: plan`, `Build: <feature>` | Builder approves the plan; the build commit follows `check` |
 | **Test** | `check` green, ui-check report, success criteria walked through by a person | `Test: <what>` | Tester |
@@ -107,3 +107,4 @@ Today we work at **level 2**: the agent works within a stage; a person approves 
 | Date | Version | Change | By |
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0002, PDR-0003, PDR-0004 and PDR-0008 (iterations), and the course's stages, gates and team workflow | Template team |
+| 2026-12-07 | 0.2 | Branch names may use a prefix with `/`; the change folder replaces `/` with `-` | fanni |

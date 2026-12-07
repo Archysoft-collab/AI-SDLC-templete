@@ -10,7 +10,7 @@ Make a separate pass over the whole change for each of these:
 
 1. **Bugs:** the code does what it is meant to, including empty, boundary and error cases.
 2. **Security:** no secrets or personal data exposed; nobody can do what they should not; access checks cover lists and related records (PDR-006).
-3. **Matches the spec and the plan:** the change does what `docs/spec.md`, the area files it touches and `docs/changes/<branch>/plan.md` say. Nothing missing, nothing extra.
+3. **Matches the spec and the plan:** the change does what `docs/spec.md`, the area files it touches and `docs/changes/<folder>/plan.md` say. Nothing missing, nothing extra.
 4. **Described by the spec:** flag code whose behavior the spec does not describe.
 5. **Tests:** every AC in scope has a test carrying its ID; tests were not weakened; thresholds come from the intent or spec (PDR-005).
 6. **Standards:** the change follows PDR-005, section Standards in our own words, and the proofs table there for its kind of change.
@@ -36,4 +36,4 @@ A nit is a small point, such as naming or style, that does not block the merge. 
 - <pass>: clean
 ```
 
-Save the report as `docs/changes/<branch>/review.md`.
+Save the report as `docs/changes/<folder>/review.md`.

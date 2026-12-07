@@ -1,6 +1,6 @@
 # PDR-004 - Git Workflow and Environments
 
-Created: 2026-12-06 · Updated: 2026-12-06 · Status: Proposed · Version: 0.1
+Created: 2026-12-06 · Updated: 2026-12-07 · Status: Proposed · Version: 0.2
 Related: PDR-002, PDR-006, PDR-007
 
 ## Context and Problem
@@ -21,7 +21,7 @@ All three change only through pull requests. Direct push, force-push and deletio
 
 ### 2. Change branches
 
-- One change = one branch = one folder `docs/changes/<branch>/` (PDR-001). Names are kebab-case with no slashes: `mvp`, `dark-mode`, `42-csv-import`.
+- One change = one branch = one folder `docs/changes/<folder>/` (PDR-001). Names are kebab-case with an optional prefix: `mvp`, `feat/dark-mode`, `fix/42-csv-import`. In the folder name each `/` becomes `-`.
 - Hotfixes branch from `main` as `hotfix-<slug>`, are checked on staging on their own, then merge into `main` and back into `dev`.
 - Commits follow the stage prefixes in PDR-002 (`Plan:`, `Design:`, `Build:`, `Test:`, `Deploy:`, `Maintain:`, `Prepare:`, `Merge:`). Other commits use a short imperative summary.
 - A change merges into `dev` with a merge commit (`--no-ff`), not a squash, so the stage gates stay visible in history.
@@ -37,7 +37,7 @@ All three change only through pull requests. Direct push, force-push and deletio
 
 ### 4. Parallel work with worktrees
 
-- Each developer or parallel agent works in its own worktree: `git worktree add ../<project>-<branch> -b <branch> dev`. Remove it after the merge.
+- Each developer or parallel agent works in its own worktree: `git worktree add ../<project>-<folder> -b <branch> dev`. Remove it after the merge.
 - A worktree has no ignored files: install dependencies in it; `.env` stays in the main folder and is never copied by an agent.
 - Tests in different worktrees use different ports and their own test databases, chosen automatically, so two `check` runs can run at once.
 - Changes that edit the same files are done one after another, not in parallel.
@@ -59,7 +59,7 @@ Each hosted environment has its own isolated database and its own keys. Secrets 
 ## Rationale
 
 - `dev` / `staging` / `main` separate integration, acceptance and release, which the PO needs to approve each one separately.
-- Branch name = folder name lets an agent find the current change from `git branch --show-current` alone.
+- A folder name derived from the branch name lets an agent find the current change from `git branch --show-current` alone.
 - Merge commits keep each change's stage gates readable; squash would hide them.
 - Worktrees give each agent its own files and branch at low cost; isolated ports and databases make parallel checks reliable.
 
@@ -74,3 +74,4 @@ Each hosted environment has its own isolated database and its own keys. Secrets 
 | Date | Version | Change | By |
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0008, PDR-0009 and PDR-0011, with the course's change folders, worktrees and team merge flow | Template team |
+| 2026-12-07 | 0.2 | Branch names may use a prefix with `/`; the change folder replaces `/` with `-` | fanni |

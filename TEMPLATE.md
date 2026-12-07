@@ -22,7 +22,7 @@ The course and the meetings of 30.11–04.12 disagree on three points. The templ
 
 | # | Assumption | Where | Replaces the meeting decision |
 |---|---|---|---|
-| **C1** | One intent **per change**, in `docs/changes/<branch>/intent.md`. The product's lasting problem statement lives in `docs/spec.md`. | PDR-001 §2, §6 | One intent per project (03–04.12) |
+| **C1** | One intent **per change**, in `docs/changes/<folder>/intent.md`. The product's lasting problem statement lives in `docs/spec.md`. | PDR-001 §2, §6 | One intent per project (03–04.12) |
 | **C2** | Plans are **committed** in the change folder. The agent reads only the current change's folder. `.work/` stays ignored for personal notes. | PDR-001 §8, `AGENTS.md`, `.gitignore` | Plans local in `.gitignore` (02.12) |
 | **C3** | The project-level `.claude/` (settings, hooks, agents, skills) **is committed**. Only `settings.local.json`, `CLAUDE.local.md`, state and worktrees are ignored. | PDR-003 §1, `.gitignore` | `.claude/` not committed (03.12) |
 
@@ -36,7 +36,7 @@ Other choices made while building the template, also to confirm:
 | A4 | File names use an ASCII hyphen: `PDR-001 - Decision and Document Management.md`. | PDR-001 §3 |
 | A5 | Header on one line: `Created · Updated · Status · Version`, then optional `Related`. Working files (AGENTS, REVIEW, IMPROVE, STATUS) have no header. | PDR-001 §4 |
 | A6 | Scenarios and ACs are short lists, not tables, but keep IDs and concrete values. | PDR-001 §7 |
-| A7 | Change branches start from `dev` and merge back with a merge commit (no squash), so stage gate commits stay visible. Branch names have no slashes, so branch = folder. | PDR-004 §2 |
+| A7 | Change branches start from `dev` and merge back with a merge commit (no squash), so stage gate commits stay visible. Branch names may have a prefix such as `feat/`; the folder name replaces `/` with `-`. | PDR-004 §2 |
 | A8 | The intent's `Level: Minimal / Standard / Extended` doubles as the risk tier and sets review depth. | PDR-002 §4, PDR-007 §2 |
 | A9 | Review policy, standards and the agent's always-rules are written by people; agents suggest changes through IMPROVE. Standards "in our own words" live in PDR-005 §6, not in a separate STANDARDS.md. | `docs/REVIEW.md`, PDR-005 |
 | A10 | Default tests: Vitest and Playwright Test; Jest from the earlier project replaced. Zod removed from the default stack. | PDR-008 |

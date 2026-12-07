@@ -7,7 +7,7 @@
 1. `docs/STATUS.md`: the current change, its stage and the next step.
 2. `docs/spec.md`: the product as it stands, with an index of the area files.
 3. Only the area files in `docs/specs/` that the current task touches.
-4. Only the current change's folder, `docs/changes/<branch>/` (`git branch --show-current`). Never read another change's folder.
+4. Only the current change's folder, `docs/changes/<folder>/`, where `<folder>` is the branch name (`git branch --show-current`) with each `/` replaced by `-`. Never read another change's folder.
 5. The PDRs in `docs/decisions/` that the task needs. Their register is `docs/decisions/README.md`.
 
 Formats, IDs and headers for every document: PDR-001.

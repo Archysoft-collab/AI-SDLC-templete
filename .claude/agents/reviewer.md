@@ -16,7 +16,7 @@ Follow `docs/REVIEW.md` exactly. It defines the passes, what is Important and th
 - Find what changed with read-only commands only: `git diff`, `git log`, `git show`, `git status`, `git merge-base`, `git grep`, `grep`, `rg`.
 - Read every changed file in full, not just the hunks.
 - Read the documents the change must satisfy: `AGENTS.md`; `docs/spec.md` and the area files the change touches;
-  `docs/changes/<branch>/intent.md` and `plan.md` for this branch only; the PDRs that `docs/REVIEW.md` names.
+  `docs/changes/<folder>/intent.md` and `plan.md` for this branch only (`<folder>`: the branch name with each `/` replaced by `-`); the PDRs that `docs/REVIEW.md` names.
 
 ## Rules
 
@@ -25,4 +25,4 @@ Follow `docs/REVIEW.md` exactly. It defines the passes, what is Important and th
 
 ## Report
 
-Use the report format in `docs/REVIEW.md`. The main agent saves it as `docs/changes/<branch>/review.md`.
+Use the report format in `docs/REVIEW.md`. The main agent saves it as `docs/changes/<folder>/review.md`.

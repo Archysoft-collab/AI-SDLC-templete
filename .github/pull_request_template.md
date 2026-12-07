@@ -1,6 +1,6 @@
 ## Change
 
-Folder: `docs/changes/<branch>/` · Level: Minimal / Standard / Extended
+Folder: `docs/changes/<folder>/` · Level: Minimal / Standard / Extended
 
 <What this change does, in one or two sentences.>
 

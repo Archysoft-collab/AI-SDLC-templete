@@ -1,6 +1,6 @@
 # PDR-001 - Decision and Document Management
 
-Created: 2026-12-06 · Updated: 2026-12-06 · Status: Proposed · Version: 0.1
+Created: 2026-12-06 · Updated: 2026-12-07 · Status: Proposed · Version: 0.2
 Related: PDR-002
 
 ## Context and Problem
@@ -22,7 +22,7 @@ Requirements, decisions, design, code and agent configuration live in Git. Agree
 | Agent index | `AGENTS.md` | What to read, in what order; rules that always apply | Template, kept current |
 | Product spec | `docs/spec.md` | The whole product as it stands: problem, users, overview, area index, chosen look | Design |
 | Area spec | `docs/specs/<area>.md` | Behavior of one product area | Design |
-| Change | `docs/changes/<branch>/` | One change: `intent.md`, `plan.md`, `review.md`, screenshots | Plan to Deploy |
+| Change | `docs/changes/<folder>/` | One change: `intent.md`, `plan.md`, `review.md`, screenshots | Plan to Deploy |
 | Decision | `docs/decisions/PDR-NNN - Title.md` | Non-functional rules shared by all work | Any stage |
 | Design | `docs/design/` | System design, data model, UI/UX, mockups (PDR-008) | Design |
 | Review policy | `docs/REVIEW.md` | How changes are reviewed; written by people | Template |
@@ -44,10 +44,10 @@ When `docs/spec.md` would pass 800 lines, it becomes a short overview with an in
 | Area spec | `PS-NNN` | `PS-003` | Project |
 | Scenario | `SC-NN` | `PS-003/SC-02` | Inside one area |
 | Acceptance criterion | `AC-NN` | `PS-003/AC-05` | Inside one area |
-| Change | branch name | `docs/changes/dark-mode/` | Project |
+| Change | branch name | `feat/dark-mode` → `docs/changes/feat-dark-mode/` | Project |
 
 - PDR file: `PDR-NNN - English Title.md`, with an ASCII hyphen. Area file: `docs/specs/<area>.md`, kebab-case; its first heading is `# PS-NNN - Area name`.
-- Branch names are kebab-case with no slashes, so the change folder matches the branch exactly.
+- Branch names are kebab-case, with an optional prefix and `/`. The change folder `<folder>` is the branch name with each `/` replaced by `-`. Two branches must never map to the same folder.
 - Before giving a new number, check the register. Numbers are never reused, even after a document is retired.
 - Inside a document a short ID (`AC-05`) is fine. In tests, issues, PRs and other documents use the full ID (`PS-003/AC-05`).
 - IDs can be reordered while a document is Draft. Once Approved, they are fixed.
@@ -84,7 +84,7 @@ Revising a PDR: the PO approves the content change first; the ID and Created dat
 
 ### 6. Intent format
 
-One `intent.md` per change, in `docs/changes/<branch>/`. One screen, at most 60 lines. Business language, no technologies.
+One `intent.md` per change, in `docs/changes/<folder>/`. One screen, at most 60 lines. Business language, no technologies.
 
 Sections: Problem; Proposed outcome (features in words, no links to specs); Users and systems (optional); Constraints (checkable; may cite PDRs); Not in this change; Success criteria (numbered, with numbers and checks); Open questions; Decisions (only when an agent made choices without a person); Change History.
 
@@ -130,3 +130,4 @@ One `plan.md` per change, beside the intent: Files that change (grouped by part,
 | Date | Version | Change | By |
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft for the template, from the earlier project's PDR-0001 and PDR-0003 (sections 3.1 and 5), the 04.12 intent and spec formats, and the course's docs structure | Template team |
+| 2026-12-07 | 0.2 | Branch names may use a prefix with `/`; the change folder replaces `/` with `-` | fanni |
