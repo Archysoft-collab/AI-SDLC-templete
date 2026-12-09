@@ -1,0 +1,4 @@
+{
+  "$comment": "Accepted high or critical dependency advisories (PDR-006, Dependencies). Each entry needs the PO's approval in the PR that adds or renews it, and lasts at most 90 days. Example entry: {\"id\": \"GHSA-xxxx-xxxx-xxxx\", \"package\": \"name@version\", \"reason\": \"why the risk is acceptable for now\", \"followUp\": \"change or issue that removes it\", \"approvedBy\": \"PO name\", \"approved\": \"YYYY-MM-DD\", \"expires\": \"YYYY-MM-DD\"}",
+  "waivers": []
+}

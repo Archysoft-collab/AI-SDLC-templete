@@ -1,0 +1,19 @@
+# Pre-commit checks. Install once per clone: `pnpm add -D lefthook && pnpm lefthook install`
+# (the mvp change adds lefthook to package.json). See PDR-005 and PDR-006.
+# Tests are left out so that a commit stays quick; CI and `pnpm run check` run them.
+pre-commit:
+  piped: true
+  commands:
+    1_secrets:
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    2_docs:
+      glob: "{AGENTS.md,docs/**/*.md}"
+      run: node scripts/check-docs.mjs
+    3_format:
+      glob: "*.{ts,tsx,js,mjs,cjs,json,css,md,yml,yaml}"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    4_lint:
+      run: pnpm run lint
+    5_types:
+      run: pnpm run typecheck
