@@ -18,7 +18,7 @@ Delete this file in a new project once the checklist below is done.
 
 ## Adopt in an existing codebase
 
-1. Copy `AGENTS.md`, `CLAUDE.md`, `docs/`, `.claude/`, `.mcp.json`, `lefthook.yml` and `scripts/check-docs.mjs` in a change of its own. Merge with files that already exist; never overwrite them.
+1. Copy `AGENTS.md`, `CLAUDE.md`, `docs/`, `.claude/`, `.mcp.json`, `lefthook.yml`, `audit-waivers.json` and the scripts in `scripts/` in a change of its own. Merge with files that already exist; never overwrite them.
 2. Record the current stack, commands and layout in PDR-008, and change the CI steps to match.
 3. Describe the product as it is today in `docs/spec.md`. Add area files as changes touch each area, not all at once.
 4. Do the "make it fail" exercise in PDR-006.

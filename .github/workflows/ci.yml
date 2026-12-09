@@ -72,9 +72,9 @@ jobs:
         if: steps.app.outputs.present == 'true'
         run: pnpm run build
 
-      - name: Dependency audit (PDR-006)
+      - name: Dependency audit with waivers (PDR-006)
         if: steps.app.outputs.present == 'true'
-        run: pnpm audit --audit-level high
+        run: node scripts/audit.mjs
 
       - name: Upload Playwright report
         if: failure() && steps.app.outputs.present == 'true'

@@ -1,6 +1,6 @@
 # PDR-006 - Security and Secrets
 
-Created: 2026-12-06 · Updated: 2026-12-07 · Status: Proposed · Version: 0.2
+Created: 2026-12-06 · Updated: 2026-12-09 · Status: Proposed · Version: 0.3
 Related: PDR-003, PDR-004, PDR-007
 
 ## Context and Problem
@@ -55,7 +55,9 @@ Each agent the team uses gets the same rules in its own configuration (PDR-003).
 
 ### 6. Dependencies
 
-New or upgraded dependencies are checked for known vulnerabilities (the audit command of the stack, PDR-008; CI runs it). A known high or critical vulnerability in an affected package blocks the merge unless the PO accepts the risk in writing in the PR.
+Dependencies are checked for known vulnerabilities by the audit command of the stack (PDR-008); CI runs it on every push. A high or critical advisory fails the check and blocks the merge.
+
+When a fix is not possible yet, the risk can be accepted with a **waiver** in `audit-waivers.json`: advisory ID (GHSA), package, reason, follow-up change or issue, approved by, approval date and expiry. A waiver lasts at most 90 days. The PO approves it in the PR that adds or renews it. An expired waiver fails the check again, and the audit reports waivers that are no longer needed so they can be removed.
 
 ### 7. High-risk changes
 
@@ -85,3 +87,4 @@ Authentication, authorization, personal data, money, bulk changes and deletes, a
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0015 and PDR-0007 (security), with the course's enforced permissions, hooks and secret scanning | Template team |
 | 2026-12-07 | 0.2 | Restored agent session isolation, separate migration role, SHA pinning and safe script input; added untrusted content; stricter agent permissions | fanni |
+| 2026-12-09 | 0.3 | Dependency waivers with expiry | Mariia |

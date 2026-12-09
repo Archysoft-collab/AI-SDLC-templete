@@ -10,6 +10,7 @@
       "Bash(pnpm test *)",
       "Bash(pnpm run test *)",
       "Bash(node scripts/check-docs.mjs)",
+      "Bash(node scripts/audit.mjs)",
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",
