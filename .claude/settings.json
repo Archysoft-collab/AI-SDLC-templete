@@ -46,6 +46,7 @@
       "Read(./**/.env.staging)",
       "Read(./**/.env.production)",
       "Read(./**/.env.test)",
+      "Read(./**/.envrc)",
       "Read(./**/*.pem)",
       "Read(./**/*.key)",
       "Bash(git push --force*)",
@@ -72,6 +73,31 @@
       "Bash(gh pr review --approve*)",
       "Bash(gh pr review * --approve*)"
     ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": ["git push *", "gh pr create *"],
+    "filesystem": {
+      "denyRead": [
+        "./**/.env",
+        "./**/.env.*",
+        "./**/.envrc",
+        "./**/*.pem",
+        "./**/*.key",
+        "~/.ssh",
+        "~/.aws",
+        "~/.azure",
+        "~/.config/gcloud",
+        "~/.config/gh",
+        "~/.kube",
+        "~/.docker/config.json",
+        "~/.git-credentials",
+        "~/.netrc"
+      ],
+      "allowRead": ["./**/.env.example"]
+    }
   },
   "hooks": {
     "PreToolUse": [

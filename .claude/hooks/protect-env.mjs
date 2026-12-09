@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// PreToolUse hook: blocks any agent read, search, edit, write or shell command that touches a .env file.
+// PreToolUse hook: blocks any agent read, search, edit, write or shell command that names a .env file.
+// Second layer only: the sandbox in .claude/settings.json stops every shell process reading them (PDR-006).
 // .env.example is allowed. Enforces PDR-006. Exit code 2 blocks the call and sends stderr to the agent.
 // Pure Node, no dependencies, so it works the same on Mac, Linux and Windows.
 
-const ENV_FILE = /^\.env([.*?[{].*)?$/;
-const ENV_IN_COMMAND = /(^|[\s'"`/\\=<>(:{,])\.env(?!\.example\b)(\.[\w.*?-]+)?(?=$|[\s'"`;|&<>)*?[{}:,])/;
+const ENV_FILE = /^\.env(rc|[.*?[{].*)?$/;
+const ENV_IN_COMMAND = /(^|[\s'"`/\\=<>(:{,])\.env(?!\.example(?![\w.-]))(rc|\.[\w.*?-]+)?(?=$|[\s'"`;|&<>)*?[{}:,])/;
 
 function isEnvFile(filePath) {
   const name = String(filePath).split(/[\\/]/).pop();

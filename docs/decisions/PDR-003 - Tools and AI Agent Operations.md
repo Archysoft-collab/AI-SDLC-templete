@@ -1,6 +1,6 @@
 # PDR-003 - Tools and AI Agent Operations
 
-Created: 2026-12-06 · Updated: 2026-12-06 · Status: Proposed · Version: 0.1
+Created: 2026-12-06 · Updated: 2026-12-09 · Status: Proposed · Version: 0.2
 Related: PDR-002, PDR-004, PDR-006
 
 ## Context and Problem
@@ -40,7 +40,8 @@ Work an agent publishes by itself (PRs, issue comments, CI runs) uses its own id
 | Tool | Purpose | Where |
 |---|---|---|
 | Permissions | allow / ask / deny lists (PDR-006) | `.claude/settings.json` |
-| Hooks | Block `.env` edits; run `check:quick` when the agent stops (blocks once) | `.claude/hooks/` |
+| Sandbox | Operating-system limits on what shell commands can read (PDR-006) | `.claude/settings.json` |
+| Hooks | Block commands and file tools that name `.env`; run `check:quick` when the agent stops (blocks once) | `.claude/hooks/` |
 | Skill `brand` | Fonts, colors, surfaces, tone; loaded only for UI work | `.claude/skills/brand/` |
 | Plugin `frontend-design` | Better UI generation; referenced, not rewritten | `.claude/settings.json` |
 | MCP `playwright` | Browser for screenshots, mockups and ui-check | `.mcp.json` |
@@ -77,3 +78,4 @@ GitHub Issues and one GitHub Project per product. Statuses follow PDR-002. Board
 | Date | Version | Change | By |
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0006, made agent-neutral, with the course's permissions, hooks, skills, MCP and subagents | Template team |
+| 2026-12-09 | 0.2 | Added the sandbox to the agent configuration | Mariia |

@@ -11,7 +11,7 @@ Delete this file in a new project once the checklist below is done.
 1. Create the repository from this template. Create `dev` and `staging` from `main` and protect all three (PDR-004).
 2. Replace the placeholders: `<PROJECT_NAME>` in `AGENTS.md`, `README.md`, `docs/spec.md` and the brand skill. `node scripts/check-docs.mjs --strict` lists what is left.
 3. Confirm or change the stack in PDR-008, section Stack (fill in the "This project" column).
-4. Install once per machine: Node.js LTS, pnpm, gitleaks. Then turn off auto-memory in your agent, or treat it as a hint only.
+4. Install once per machine: Node.js LTS, pnpm, gitleaks. On Windows, work inside WSL2; on Linux and WSL2 also install `bubblewrap` and `socat` for the agent sandbox (PDR-006). Then turn off auto-memory in your agent, or treat it as a hint only.
 5. Open Claude Code (or another agent) in the folder and trust it, so project settings, hooks and MCP load.
 6. Start the first change, `mvp`, with `docs/templates/stage-prompts.md`. Its Build creates `package.json` with `check`, `check:quick`, `format` and `build`, adds lefthook (`pnpm lefthook install`), and fills in How to run in `docs/STATUS.md`.
 7. Do the "make it fail" exercise in PDR-006 once, to prove the secret checks work.
@@ -65,7 +65,7 @@ Other choices made while building the template, also to confirm:
 | T4 | No duplicated rules | Checked by hand while writing: each rule has one home, others link. Re-run with an agent |
 | T5 | Token budget | Enforced by `scripts/check-docs.mjs`: AGENTS.md 30/60 lines; PDRs 4.3–8.5 KB (limit 10); intent ≤ 60 lines; area ≤ 15 KB; spec.md ≤ 800 lines |
 | T6 | Generate PDR-002 and an intent from PDR-001 alone | Not run. Do the experiment (plan, step 2) on branch `experiment/pdr-001` |
-| T7 | Rules enforced | `.env` hook tested in rc1; its rc2 rules passed all 15 cases of `scripts/test-protect-env.mjs` on 2026-12-07; stop hook tested (skips without app, blocks once on failure, lets go the second time, skips a clean tree). gitleaks in pre-commit and CI not run here: do "make it fail" |
+| T7 | Rules enforced | `.env` hook (second layer) passed all 18 cases of `scripts/test-protect-env.mjs` on 2026-12-09; agent sandbox configured but not yet tested: do the `grep -r` step of "make it fail"; stop hook tested (skips without app, blocks once on failure, lets go the second time, skips a clean tree). gitleaks in pre-commit and CI not run here: do "make it fail" |
 
 ## Deferred to v1.1
 
