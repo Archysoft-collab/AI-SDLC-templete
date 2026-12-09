@@ -1,66 +1,26 @@
-# Data Model — <Project Name>
+# Data Model
 
-**Date:** YYYY-MM-DD\
-**Status:** Draft\
-**Version:** 0.1
+Created: 2026-12-06 · Updated: 2026-12-06 · Status: Draft · Version: 0.1
+Related: PDR-008
 
-**Scope:** Project\
-**Owner:** <Architect>\
-**Related decisions:** PDR-008 — Design, Architecture and Technology Stack
+One model for the whole app, updated by every change that changes data. The schema in code is the source of truth for types; this file explains meaning, ownership and rules.
 
-> SDLC stage: **Design**, after the mockups are approved. **One model for the whole application**, refined at every iteration; never a separate model per feature. Types are **neutral** (not tied to a database) so the model survives a change of stack. At Build, the first migration and the initial seed are generated from this file for the database chosen in PDR-008.
+## Entities
 
-## 1. Entities Overview
-
-```mermaid
-erDiagram
-  USER ||--o{ ENTITY_A : owns
-  ENTITY_A ||--o{ ENTITY_B : has
-```
-
-## 2. Entities
-
-### <Entity name>
-
-<What it represents. Which module owns it. Specs: PS-NNN.>
-
-| Field | Type | Required | Rules |
+| Entity | Meaning | Owner (who may see and change it) | Key rules |
 |---|---|---|---|
-| id | unique identifier | yes | generated |
-| name | text (max 200) | yes | unique per owner |
-| amount | decimal (2 places) | no | ≥ 0 |
-| status | enum: active, archived | yes | default active |
-| owner_id | reference → User | yes | ownership for access checks |
-| created_at | date-time | yes | set on create |
-| updated_at | date-time | yes | set on every change |
+| <Entity> | <what it represents> | <ownership rule> | <uniqueness, required fields, money as integer minor units> |
 
-<Repeat for each entity.>
+## Relations
 
-## 3. Relations
+<Entity A 1—n Entity B, and why. A Mermaid ER diagram is welcome.>
 
-| From | To | Cardinality | On delete |
-|---|---|---|---|
-| <Entity A> | <Entity B> | 1 → many | <restrict / cascade / archive> |
+## Deletion and history
 
-## 4. Invariants and Rules
-
-- <e.g. a lead has exactly one current stage>
-- <money: stored as decimal with N places; rounding rule>
-
-## 5. Seed Data
-
-| Entity | Initial values | Purpose |
-|---|---|---|
-| <Stage> | <New, Contacted, Won, Lost> | reference data |
-
-## 6. Iteration Log
-
-| Iteration | Entities added or changed | Reason (PS / change) |
-|---|---|---|
-| 1 | <…> | <…> |
+<Archive or delete? What history is kept? Who changed what and when?>
 
 ## Change History
 
-| Date | Version | Change and reason | Author | Status |
-|---|---|---|---|---|
-| YYYY-MM-DD | 0.1 | First draft | <name> | Draft |
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-12-06 | 0.1 | Created from the template | <name> |
