@@ -7,6 +7,7 @@ The agent updates this file whenever it finishes a piece of work. It is the firs
 - **Current change:** none yet. The first change is `mvp` (`git checkout -b mvp dev`).
 - **Stage:** Plan
 - **Next step:** create `docs/changes/mvp/intent.md` with the Plan prompt in `docs/templates/stage-prompts.md`.
+- **Verification:** — (Passed / Failed / Incomplete, PDR-002 §6)
 - **Waiting on:** —
 
 ## How to run
@@ -20,9 +21,11 @@ Filled in by the first Build. Until then, the project has no app.
 
 ## Done
 
-| Change | What it delivered | Merged |
-|---|---|---|
-| — | — | — |
+| Change | What it delivered | Acceptance | Merged |
+|---|---|---|---|
+| — | — | — | — |
+
+Acceptance is Accepted, or Accepted with conditions with the follow-up changes named (PDR-002 §6).
 
 ## Ideas for later
 

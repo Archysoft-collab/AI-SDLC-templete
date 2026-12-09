@@ -1,6 +1,6 @@
 # PDR-008 - Design, Architecture and Tech Stack
 
-Created: 2026-12-06 · Updated: 2026-12-07 · Status: Proposed · Version: 0.2
+Created: 2026-12-06 · Updated: 2026-12-09 · Status: Proposed · Version: 0.3
 Related: PDR-001, PDR-005, PDR-007
 
 ## Context and Problem
@@ -48,7 +48,7 @@ Run from the repository root; they work on Mac, Linux and Windows.
 | `pnpm run check:quick` | The same without Playwright |
 | `pnpm run format` | Prettier write |
 | `pnpm run build` | Build web and API |
-| `pnpm audit --audit-level high` | Known-vulnerability check of dependencies |
+| `node scripts/audit.mjs` | Known-vulnerability check of dependencies: `pnpm audit`, failing on high and critical advisories not waived in `audit-waivers.json` (PDR-006) |
 | `pnpm run test:e2e` | Playwright Test only; starts the app itself |
 | `pnpm run seed` | Reset the local database to sample data |
 
@@ -114,3 +114,4 @@ Answer each question that the change touches, in `docs/design/` or in the plan, 
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0005 (stack and open design questions, without Zod) and PDR-0010 (code layout), with the course's one-screen stack and commands and mockup rule | Template team |
 | 2026-12-07 | 0.2 | Added build and audit commands, unit test naming and the rule for existing codebases | fanni |
+| 2026-12-09 | 0.3 | Audit command runs through `scripts/audit.mjs` with waivers | Mariia |

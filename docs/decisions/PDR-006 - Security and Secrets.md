@@ -1,6 +1,6 @@
 # PDR-006 - Security and Secrets
 
-Created: 2026-12-06 · Updated: 2026-12-07 · Status: Proposed · Version: 0.2
+Created: 2026-12-06 · Updated: 2026-12-09 · Status: Proposed · Version: 0.3
 Related: PDR-003, PDR-004, PDR-007
 
 ## Context and Problem
@@ -13,7 +13,7 @@ AI agents read and run a lot inside the repository. A secret in a file, a log or
 
 - The PO holds admin access to GitHub, hosting and databases, and grants access per task.
 - People get the least access their role needs. AI agents work only with code and synthetic data; they never get production data or production credentials.
-- An agent's session is kept apart from files with real secrets, inherited secret variables and signed-in command-line sessions. A check that needs real credentials is run by an authorised person or a dedicated process, and only cleaned results go back to the agent.
+- An agent's session is kept apart from files with real secrets, inherited secret variables and signed-in command-line sessions. Secrets are closed to agents even for reading: text an agent reads can be steered by injected instructions (section 8), so anything it can read can leak. Start the agent from a shell without secret environment variables; the sandbox does not hide inherited variables. A check that needs real credentials is run by an authorised person or a dedicated process, and only cleaned results go back to the agent.
 - The application's database role has only the rights the app needs. Schema changes use a separate role, available only to the migration step or an authorised person.
 - The server identifies the user from the session and checks access to every resource, including lists and related records. Tests prove both allowed and refused access (PDR-005).
 
@@ -30,14 +30,18 @@ AI agents read and run a lot inside the repository. A secret in a file, a log or
 
 | Rule | How it is enforced |
 |---|---|
-| Agents never read `.env` or key files | `deny` in `.claude/settings.json`; the hook below |
-| Agents never read, search or edit `.env`, even through a shell | `.claude/hooks/protect-env.mjs` (blocks with exit code 2) |
+| Agents never read `.env`, key files or the person's credential stores, by any tool or command | The sandbox in `.claude/settings.json` (`sandbox.filesystem.denyRead`): the operating system refuses the read for every shell command and its child processes, including `grep -r` and scripts |
+| The agent's own file tools never read, search or edit those files | `deny` rules in `.claude/settings.json` |
+| No shell command runs outside the sandbox | `failIfUnavailable` and `allowUnsandboxedCommands: false`. Only `git push` and `gh pr create` run outside it, to reach their credentials, and both still ask a person |
+| Commands that name `.env` are stopped before they run | `.claude/hooks/protect-env.mjs` (second layer; blocks with exit code 2) |
 | Pushing, installing and deploying need a person | `ask` in `.claude/settings.json` |
 | No merging or approving a PR, no force-push, no skipping hooks | `deny` in `.claude/settings.json` |
 | No secret reaches a commit | gitleaks in pre-commit (`lefthook.yml`) |
 | No secret reaches the remote, even with `--no-verify` | gitleaks first in CI (PDR-007) |
 
-Each agent the team uses gets the same rules in its own configuration (PDR-003). The exercise "make it fail" proves the chain: put a fake 32-character key in a file and try to commit it (pre-commit blocks), then commit with `--no-verify` and push a throwaway branch (CI fails at the secret scan), then delete the branch.
+The sandbox runs on macOS, Linux and WSL2. On Windows, run the agent inside WSL2: a session whose sandbox cannot start does not start. Each agent the team uses gets the same rules in its own configuration (PDR-003); an agent without an equivalent sandbox is not used on a machine that holds real secrets.
+
+The exercise "make it fail" proves the chain: put a fake key in `.env` and ask the agent to find it with `grep -r` and with a short script (both must be refused); put a fake 32-character key in a tracked file and try to commit it (pre-commit blocks); then commit with `--no-verify` and push a throwaway branch (CI fails at the secret scan), then delete the branch. A person runs the `--no-verify` steps: agents are denied them.
 
 ### 4. CI and deployment
 
@@ -55,7 +59,9 @@ Each agent the team uses gets the same rules in its own configuration (PDR-003).
 
 ### 6. Dependencies
 
-New or upgraded dependencies are checked for known vulnerabilities (the audit command of the stack, PDR-008; CI runs it). A known high or critical vulnerability in an affected package blocks the merge unless the PO accepts the risk in writing in the PR.
+Dependencies are checked for known vulnerabilities by the audit command of the stack (PDR-008); CI runs it on every push. A high or critical advisory fails the check and blocks the merge.
+
+When a fix is not possible yet, the risk can be accepted with a **waiver** in `audit-waivers.json`: advisory ID (GHSA), package, reason, follow-up change or issue, approved by, approval date and expiry. A waiver lasts at most 90 days. The PO approves it in the PR that adds or renews it. An expired waiver fails the check again, and the audit reports waivers that are no longer needed so they can be removed.
 
 ### 7. High-risk changes
 
@@ -85,3 +91,4 @@ Authentication, authorization, personal data, money, bulk changes and deletes, a
 |---|---|---|---|
 | 2026-12-06 | 0.1 | First draft, from the earlier project's PDR-0015 and PDR-0007 (security), with the course's enforced permissions, hooks and secret scanning | Template team |
 | 2026-12-07 | 0.2 | Restored agent session isolation, separate migration role, SHA pinning and safe script input; added untrusted content; stricter agent permissions | fanni |
+| 2026-12-09 | 0.3 | Dependency waivers with expiry; secrets closed to agent reads through an operating-system sandbox, with the hook as a second layer | Mariia |
