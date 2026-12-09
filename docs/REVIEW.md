@@ -34,6 +34,10 @@ A nit is a small point, such as naming or style, that does not block the merge. 
 - <file>:<line> — <point>
 ## Clean passes
 - <pass>: clean
+## Verification
+Passed / Failed / Incomplete — <checks run and their results; checks not run, and why>
 ```
+
+Verification is Passed only if every required check ran and passed; a check that did not run makes it Incomplete (PDR-002 §6). The reviewer never records acceptance: that is the PO's.
 
 Save the report as `docs/changes/<folder>/review.md`.
